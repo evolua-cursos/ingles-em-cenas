@@ -146,6 +146,7 @@
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .nav-cta:hover { background: var(--green-hover); transform: translateY(-1px); }
+    .nav-cta .cta-short { display: none; }
 
     /* Hero */
     .hero {
@@ -680,7 +681,7 @@
     /* Testimonials (pronto para ativar com relatos reais de alunos) */
     .testi-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 20px;
     }
     .testi-card {
@@ -691,7 +692,7 @@
       box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 8px;
     }
     .testi-stars { color: #f59e0b; font-size: 15px; letter-spacing: 2px; }
     .testi-quote { font-size: 14.5px; color: #334155; line-height: 1.6; }
@@ -715,7 +716,7 @@
       place-items: center;
       flex-shrink: 0;
     }
-    .testi-name { font-weight: 700; font-size: 14px; color: var(--text-dark); }
+    .testi-name { font-weight: 700; font-size: 16px; color: var(--text-dark); }
     .testi-role { font-size: 12px; color: #64748b; }
 
     /* For who */
@@ -789,6 +790,16 @@
       margin: 6px 0;
     }
     .price-inst { font-size: 15px; color: #475569; margin-bottom: 22px; }
+    .release-note {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 12px;
+      color: #1e293b;
+      font-size: 15px;
+      line-height: 1.5;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+    }
     .offer-wrap .cta-btn { width: 100%; font-size: 18px; padding: 19px 24px; }
     .trust-row {
       display: flex;
@@ -929,6 +940,10 @@
       .offer-wrap { padding: 28px 18px; }
       .guarantee-box { flex-direction: column; text-align: center; }
       .sticky-price small { display: none; }
+      .testi-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 12px; }
+      .testi-card { flex: 0 0 84%; scroll-snap-align: start; padding: 20px; }
+      .nav-cta .cta-full { display: none; }
+      .nav-cta .cta-short { display: inline; }
     }
   </style>
 </head>
@@ -950,7 +965,7 @@
         <a href="#bonus">Bônus</a>
         <a href="#faq">Dúvidas</a>
       </div>
-      <a href="#oferta" class="nav-cta">Quero Destravar Meu Ouvido</a>
+      <a href="#oferta" class="nav-cta"><span class="cta-full">Quero Destravar Meu Ouvido</span><span class="cta-short">Comprar</span></a>
     </div>
   </nav>
 
@@ -991,12 +1006,12 @@
 
         <div class="anki-mock">
           <div class="anki-meta">
-            <span id="demo-mod">Baralho 01 · Young Sheldon</span>
+            <span id="demo-mod">Baralho 04 · Todo Mundo Odeia o Chris</span>
             <span class="anki-lvl" id="demo-lvl">A2</span>
           </div>
 
           <div class="anki-video-wrap">
-            <video id="demo-video" src="demo/demo_01.mp4" poster="demo/demo_01.jpg" controls playsinline preload="metadata"></video>
+            <video id="demo-video" src="demo/demo_03.mp4" poster="demo/demo_03.jpg" controls playsinline preload="metadata"></video>
           </div>
 
           <div class="anki-controls">
@@ -1274,57 +1289,58 @@
     </div>
   </section>
 
-  <!--
-  =============================================================================
-  BLOCO DE DEPOIMENTOS REAIS (PRONTA PARA ATIVAR)
-  Assim que você coletar 3 a 6 relatos reais dos seus primeiros alunos beta,
-  remova os marcadores de comentário e substitua os campos entre colchetes.
-  =============================================================================
+  <!-- DEPOIMENTOS: grupo de teste (acesso gratuito) -->
   <section class="section" id="depoimentos">
     <div class="container">
       <div class="section-head">
-        <span class="section-tag">Quem já está usando</span>
-        <h2>O que alunos reais dizem depois das primeiras semanas</h2>
-        <p>Relatos reais de quem trocou exercícios soltos pelos 15 minutos diários com cenas originais no Anki.</p>
+        <span class="section-tag">Quem já testou</span>
+        <h2>O que o grupo de teste achou do Inglês em Cenas</h2>
+        <p>Este grupo recebeu acesso gratuito ao material para testar. Veja o que contaram:</p>
       </div>
       <div class="testi-grid">
         <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">"[Cole aqui o relato real do Aluno 1 — ex.: o que mais destravou no ouvido usando o botão 0.8x]"</p>
-          <div class="testi-author">
-            <div class="testi-avatar">A1</div>
-            <div>
-              <div class="testi-name">[Nome do Aluno 1]</div>
-              <div class="testi-role">[Cidade / Estado · ex.: 3 semanas de uso]</div>
-            </div>
-          </div>
+          <div class="testi-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+          <div class="testi-name">Marcos R.</div>
+          <p class="testi-quote">"Uma coisa que sempre me incomodou era assistir uma série em inglês e não conseguir entender quase nada quando os personagens começavam a conversar rápido. Com esses cards estou começando a perceber palavras que antes pareciam sair todas juntas. Gostei bastante da opção de ouvir mais devagar."</p>
         </div>
         <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">"[Cole aqui o relato real do Aluno 2 — ex.: facilidade de estudar 15 min no celular offline]"</p>
-          <div class="testi-author">
-            <div class="testi-avatar">A2</div>
-            <div>
-              <div class="testi-name">[Nome do Aluno 2]</div>
-              <div class="testi-role">[Cidade / Estado · ex.: Concluiu o Baralho 01]</div>
-            </div>
-          </div>
+          <div class="testi-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+          <div class="testi-name">Juliana M.</div>
+          <p class="testi-quote">"Eu já tinha tentado aprender inglês por aplicativos, mas acabava desistindo porque parecia que não saía do lugar. Gostei da ideia de estudar com cenas de séries. Fica mais interessante e consigo encaixar alguns minutos de estudo na minha rotina."</p>
         </div>
         <div class="testi-card">
-          <div class="testi-stars">★★★★★</div>
-          <p class="testi-quote">"[Cole aqui o relato real do Aluno 3 — ex.: percebeu expressões novas assistindo série]"</p>
-          <div class="testi-author">
-            <div class="testi-avatar">A3</div>
-            <div>
-              <div class="testi-name">[Nome do Aluno 3]</div>
-              <div class="testi-role">[Cidade / Estado · ex.: Nível básico]</div>
-            </div>
-          </div>
+          <div class="testi-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+          <div class="testi-name">Roberto S.</div>
+          <p class="testi-quote">"O que mais gostei foi entender o contexto das frases. Às vezes eu até conhecia as palavras, mas não entendia o que a pessoa estava falando. Com o áudio, a tradução e a explicação fica bem mais fácil perceber como os americanos realmente falam."</p>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+          <div class="testi-name">Camila A.</div>
+          <p class="testi-quote">"Gostei muito de ter Friends e Modern Family no material. Já conhecia algumas cenas, mas nunca tinha parado para prestar atenção em como as palavras são pronunciadas. Estou gostando de estudar dessa maneira."</p>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+          <div class="testi-name">André L.</div>
+          <p class="testi-quote">"Eu achava que precisava estudar horas por dia para conseguir melhorar. O formato de poucos minutos ajuda bastante. Faço alguns cards quando tenho um tempinho livre e gosto de poder repetir o áudio quantas vezes precisar."</p>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+          <div class="testi-name">Fernanda C.</div>
+          <p class="testi-quote">"Achei interessante porque não é só assistir ao vídeo e ver a tradução. Tem as explicações de quando usar cada expressão e isso ajuda a entender melhor. Para quem já estudou inglês, mas ainda tem dificuldade para entender conversas, é uma proposta bem legal."</p>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+          <div class="testi-name">Paulo Henrique</div>
+          <p class="testi-quote">"Gostei principalmente da organização. Está tudo separado por módulos e não preciso ficar procurando vídeos na internet. Abro o Anki e já sei o que preciso estudar naquele dia. Isso facilita bastante."</p>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars" role="img" aria-label="5 de 5 estrelas">★★★★★</div>
+          <div class="testi-name">Patrícia F.</div>
+          <p class="testi-quote">"O botão de áudio lento foi uma das coisas que mais gostei. Tem frases que no ritmo normal parecem impossíveis de entender. Quando diminuo a velocidade, consigo perceber melhor como as palavras se juntam. Depois tento ouvir novamente na velocidade normal."</p>
         </div>
       </div>
     </div>
   </section>
-  -->
 
   <!-- FOR WHO / NOT FOR WHO -->
   <section class="section">
@@ -1375,11 +1391,13 @@
         <div class="price-main" data-bind="precoAtual">R$ 39,97</div>
         <div class="price-inst">ou <strong data-bind="parcela">9x de R$ 5,25</strong> no cartão (menos que 1 lanche por mês!)</div>
 
+        <div class="release-note">⚡ <strong>Acesso imediato aos 100 primeiros cards</strong> (10 dias de estudo). Os outros 300 são liberados no <strong>8º dia</strong>.</div>
+
         <a href="#SEU-LINK-DE-CHECKOUT" class="cta-btn js-checkout">Sim! Quero Destravar Meu Ouvido Agora →</a>
 
         <div class="trust-row">
           <span>🔒 Compra 100% segura</span>
-          <span>⚡ Liberação imediata no Pix e Cartão</span>
+          <span>⚡ 100 cards na hora no Pix e Cartão</span>
           <span>📱 Funciona offline no PC e Android</span>
         </div>
       </div>
@@ -1500,6 +1518,18 @@
        ========================================================================= */
     const DEMOS = [
       {
+        mod: "Baralho 04 · Todo Mundo Odeia o Chris",
+        lvl: "A2",
+        video: "demo/demo_03.mp4",
+        poster: "demo/demo_03.jpg",
+        hint: "If I don't get it at all, I'll save more.",
+        enHtml: 'If I don\'t get it at all, I\'ll <span class="anki-hl">save more</span>.',
+        pt: "Se eu não comprar nada, eu economizo mais! (o desconto é maior)",
+        uso: "'At all' reforça a negação ('nada / de jeito nenhum'); 'save money' = economizar dinheiro.",
+        pron: "'get it at all' liga tudo com R suave: 'gué-ri-rê-ról, al sêiv mór'.",
+        dial: "A: If you buy it today, you'll save $50!<br>B: If I don't get it at all, I'll save more.",
+      },
+      {
         mod: "Baralho 01 · Young Sheldon",
         lvl: "A2",
         video: "demo/demo_01.mp4",
@@ -1522,18 +1552,6 @@
         uso: "'How come' é o jeito super natural de perguntar 'Por quê?' sem precisar inverter o verbo depois.",
         pron: "'come it's' liga em 'kâ-mits not wêr-kin?'.",
         dial: "A: How come you didn't come to dinner?<br>B: I got stuck at work!",
-      },
-      {
-        mod: "Baralho 04 · Todo Mundo Odeia o Chris",
-        lvl: "A2",
-        video: "demo/demo_03.mp4",
-        poster: "demo/demo_03.jpg",
-        hint: "If I don't get it at all, I'll save more.",
-        enHtml: 'If I don\'t get it at all, I\'ll <span class="anki-hl">save more</span>.',
-        pt: "Se eu não comprar nada, eu economizo mais! (o desconto é maior)",
-        uso: "'At all' reforça a negação ('nada / de jeito nenhum'); 'save money' = economizar dinheiro.",
-        pron: "'get it at all' liga tudo com R suave: 'gué-ri-rê-ról, al sêiv mór'.",
-        dial: "A: If you buy it today, you'll save $50!<br>B: If I don't get it at all, I'll save more.",
       },
     ];
 
